@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.sia/
+*.tsbuildinfo
+.env
+.env.*
+coverage/
+.vitest-results/
