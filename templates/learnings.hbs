@@ -1,0 +1,27 @@
+Analyze the following agent output from a coding task and extract key learnings.
+
+## Task: {{task.title}}
+**Status:** {{result.status}}
+
+## Agent Output
+```
+{{{result.agentOutput}}}
+```
+
+{{#if result.validation}}
+## Validation Results
+{{#each result.validation.results}}
+- {{this.name}}: {{#if this.passed}}PASSED{{else}}FAILED{{/if}} ({{this.durationMs}}ms)
+{{/each}}
+{{/if}}
+
+## Instructions
+
+Extract concise, actionable learnings from this output. Focus on:
+1. Patterns discovered about the codebase
+2. Gotchas or pitfalls encountered
+3. Conventions that should be followed
+4. Technical decisions made and their rationale
+5. Errors encountered and how they were resolved
+
+Output each learning as a bullet point starting with "- Learned: ". Only include genuinely useful insights, not obvious observations. If there are no meaningful learnings, output nothing.

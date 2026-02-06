@@ -1,0 +1,24 @@
+I'll implement the calculator module with add and subtract functions.
+
+First, let me create the file:
+
+```typescript
+// src/calculator.ts
+export function add(a: number, b: number): number {
+  return a + b
+}
+
+export function subtract(a: number, b: number): number {
+  return a - b
+}
+```
+
+I've created the calculator module with two functions:
+- `add(a, b)` - Returns the sum of two numbers
+- `subtract(a, b)` - Returns the difference of two numbers
+
+Both functions handle negative numbers correctly since TypeScript's number type supports them natively.
+
+- Learned: The project uses strict TypeScript with no implicit any, so all parameters need explicit types
+- Learned: The project convention is to use named exports rather than default exports
+- Note: The project uses ESM modules, so imports need .js extensions

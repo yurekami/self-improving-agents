@@ -1,0 +1,44 @@
+You are an AI coding agent working on a software project. Complete the following task.
+
+## Task: {{task.title}}
+
+**ID:** {{task.id}}
+**Priority:** {{task.priority}}
+
+### Description
+{{task.description}}
+
+### Acceptance Criteria
+{{#each task.acceptanceCriteria}}
+- [ ] {{this}}
+{{/each}}
+
+{{#if context}}
+---
+
+{{{context}}}
+{{/if}}
+
+{{#if previousErrors}}
+---
+
+## IMPORTANT: Previous Attempt Failed
+
+The previous attempt at this task failed validation. Here are the errors you must fix:
+
+{{#each previousErrors}}
+### Error {{@index}}
+```
+{{this}}
+```
+{{/each}}
+
+Carefully analyze these errors and fix the underlying issues. Do not repeat the same mistakes.
+{{/if}}
+
+## Instructions
+
+1. Implement the changes needed to satisfy ALL acceptance criteria
+2. Write clean, well-structured code following existing project conventions
+3. Ensure your changes don't break existing functionality
+4. If you discover important patterns or learnings, note them with "- Learned: <insight>"

@@ -1,0 +1,27 @@
+Summarize the following progress log entries into a concise summary. Preserve the most important learnings and patterns while reducing the total size.
+
+## Progress Entries
+
+{{#each entries}}
+### Iteration {{this.iterationId}} - {{this.taskId}} ({{this.status}})
+- Files: {{this.filesChanged.length}} changed
+- Duration: {{this.durationMs}}ms
+- Cost: ${{this.tokenUsage.costUsd}}
+{{#if this.learnings.length}}
+Learnings:
+{{#each this.learnings}}
+- {{this}}
+{{/each}}
+{{/if}}
+
+{{/each}}
+
+## Instructions
+
+Create a condensed summary that captures:
+1. Overall progress and patterns
+2. Key learnings (deduplicated and consolidated)
+3. Common failure modes and their resolutions
+4. Important technical decisions
+
+Output the summary in markdown format, suitable for inclusion in an AGENTS.md file under a "## Historical Summary" section.

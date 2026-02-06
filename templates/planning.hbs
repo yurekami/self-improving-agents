@@ -1,0 +1,42 @@
+You are a technical project planner. Decompose the following specification into a structured list of implementation tasks.
+
+## Specification
+
+{{{specContent}}}
+
+{{#if projectContext}}
+## Project Context
+
+{{{projectContext}}}
+{{/if}}
+
+## Instructions
+
+Break this specification into concrete, atomic implementation tasks. Each task should:
+- Be completable in a single coding session (15-60 minutes of AI work)
+- Have clear acceptance criteria that can be verified programmatically
+- Specify dependencies on other tasks by ID
+- Be ordered from foundational to dependent (infrastructure first, features second, polish last)
+
+Output a JSON array of tasks following this exact schema:
+
+```json
+[
+  {
+    "id": "task-001",
+    "title": "Short descriptive title",
+    "description": "Detailed description of what to implement",
+    "acceptanceCriteria": ["Criterion 1", "Criterion 2"],
+    "dependencies": [],
+    "priority": 1
+  }
+]
+```
+
+Rules:
+- IDs must be unique strings like "task-001", "task-002", etc.
+- Dependencies reference other task IDs
+- Priority: higher number = higher priority (execute first among peers)
+- Each task should modify no more than 5-10 files
+- Include setup/infrastructure tasks before feature tasks
+- Include test tasks alongside or after implementation tasks

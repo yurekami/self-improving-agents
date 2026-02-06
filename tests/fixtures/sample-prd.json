@@ -1,0 +1,56 @@
+{
+  "name": "Calculator Module",
+  "description": "A simple calculator module with basic arithmetic operations",
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Create calculator module with add and subtract",
+      "description": "Create src/calculator.ts with add() and subtract() functions",
+      "acceptanceCriteria": [
+        "add(a, b) returns a + b",
+        "subtract(a, b) returns a - b",
+        "Functions handle negative numbers correctly"
+      ],
+      "dependencies": [],
+      "priority": 2,
+      "status": "pending",
+      "retries": 0,
+      "maxRetries": 3,
+      "metadata": {}
+    },
+    {
+      "id": "task-002",
+      "title": "Add multiply and divide operations",
+      "description": "Add multiply() and divide() to src/calculator.ts",
+      "acceptanceCriteria": [
+        "multiply(a, b) returns a * b",
+        "divide(a, b) returns a / b",
+        "divide throws on division by zero"
+      ],
+      "dependencies": ["task-001"],
+      "priority": 1,
+      "status": "pending",
+      "retries": 0,
+      "maxRetries": 3,
+      "metadata": {}
+    },
+    {
+      "id": "task-003",
+      "title": "Write unit tests for calculator",
+      "description": "Create tests for all calculator operations",
+      "acceptanceCriteria": [
+        "Tests cover add, subtract, multiply, divide",
+        "Tests cover edge cases (zero, negative, division by zero)",
+        "All tests pass"
+      ],
+      "dependencies": ["task-001", "task-002"],
+      "priority": 1,
+      "status": "pending",
+      "retries": 0,
+      "maxRetries": 3,
+      "metadata": {}
+    }
+  ],
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "updatedAt": "2025-01-01T00:00:00.000Z"
+}

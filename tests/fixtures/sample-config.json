@@ -1,0 +1,22 @@
+{
+  "maxIterations": 10,
+  "timeLimitMinutes": 30,
+  "retryLimit": 2,
+  "maxBudgetUsd": 5,
+  "branch": "sia/test",
+  "claudeModel": "haiku",
+  "validationCommands": [
+    {
+      "name": "TypeScript",
+      "command": "npx tsc --noEmit",
+      "type": "typecheck",
+      "optional": false
+    },
+    {
+      "name": "Tests",
+      "command": "npx vitest run",
+      "type": "test",
+      "optional": false
+    }
+  ]
+}
